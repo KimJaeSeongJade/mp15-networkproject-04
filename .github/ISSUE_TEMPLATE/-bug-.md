@@ -1,12 +1,3 @@
----
-name: "[Bug]"
-about: Create a report to help us improve
-title: ''
-labels: bug
-assignees: ''
-
----
-
 ## 발생 환경
 - Unity 버전 / Android 기기(해당 시):
 - Scene: `Assets/Scenes/.../GameplayScene.unity`
