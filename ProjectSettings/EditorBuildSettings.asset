@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/DongWook/Test_GameScene.unity
+    guid: 9c9de6bd56435a5478150f6d6d12db11
+  - enabled: 1
+    path: Assets/Scenes/DongWook/Test_ResultScene.unity
+    guid: 1baea514c9f83cf4fa822b4d03f1ac76
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
