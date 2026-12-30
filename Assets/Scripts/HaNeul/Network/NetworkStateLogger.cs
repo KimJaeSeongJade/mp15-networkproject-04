@@ -1,7 +1,7 @@
 using UnityEngine;
 using Unity.Netcode;
 
-public class NetwrokStateLogger : MonoBehaviour
+public class NetworkStateLogger : MonoBehaviour
 {
     private void Start()
     {
