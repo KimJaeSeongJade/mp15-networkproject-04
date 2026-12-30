@@ -113538,12 +113538,24 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4081451843680127779, guid: 27d887169b34e164087449955864c64d, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081451843680127779, guid: 27d887169b34e164087449955864c64d, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2407105929
+      objectReference: {fileID: 0}
+    - target: {fileID: 4081451843680127779, guid: 27d887169b34e164087449955864c64d, type: 3}
+      propertyPath: InScenePlacedSourceGlobalObjectIdHash
+      value: 2210577398
       objectReference: {fileID: 0}
     - target: {fileID: 5617295675538120234, guid: 27d887169b34e164087449955864c64d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7502876737041690404, guid: 27d887169b34e164087449955864c64d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 8305634277497426808, guid: 27d887169b34e164087449955864c64d, type: 3}
       propertyPath: _mainCam
