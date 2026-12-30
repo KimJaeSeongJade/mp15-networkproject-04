@@ -1,20 +1,24 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MissionData", menuName = "Scriptable Objects/MissionData")]
+[CreateAssetMenu(fileName = "MissionData", menuName = "Mission/MissionData")]
 public class MissionData : ScriptableObject
 {
-    [SerializeField] private MissionStage _missionStage;
+    [Header("Mission Info")]
+   
     [SerializeField] private MissionCategory _missionCategory;
     [SerializeField] private string _missionName;
     [SerializeField] private MissionType _missionType;
-    [SerializeField] private int _missionCount;
-    [SerializeField] private MissionState _missionState;
 
-    public MissionStage MStage => _missionStage;
+    [Header("Mission Settings")]
+    [SerializeField, Min(1)] private int _defaultRequiredCount = 1;
+    [SerializeField, Min(0.01f)] private float _weight = 1f;
+    [SerializeField] private GameObject _missionPrefab; 
+
     public MissionCategory MCategory => _missionCategory;
     public string MName => _missionName;
     public MissionType MType => _missionType;
-    public int MCount => _missionCount;
-    public MissionState MState => _missionState;
+    public int DefaultRequiredCount => _defaultRequiredCount;
+    public float Weight => _weight;
+    public GameObject MissionPrefab => _missionPrefab; 
 }

@@ -7,5 +7,6 @@ public enum MissionCategory
     WireConncetion,
     MazePuzzle,
     Scanner,
-    RadioFrequency
+    RadioFrequency,
+    Count // 미션 갯수 전용 마지막에 위치시킬 것
 }

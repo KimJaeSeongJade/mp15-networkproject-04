@@ -1,6 +1,5 @@
 public enum MissionStage
-{
-    ItemFarming,
+{   
     Transportation,
     Repair,
     Communication,
