@@ -6,7 +6,10 @@ using DG.Tweening;
 using Unity.Services.Matchmaker.Models;
 
 public class PlayerInfoUI : MonoBehaviour
-{    
+{
+    [SerializeField] private TextMeshProUGUI _palyerName;
+    [SerializeField] private TextMeshProUGUI _teamText;
+
     [SerializeField] private Image _healthImage;
     [SerializeField] private Image _OxygenImage;
     [SerializeField] private TextMeshProUGUI _handsText;
@@ -25,6 +28,12 @@ public class PlayerInfoUI : MonoBehaviour
     {
         _handsImage.color = _handsColor;
         _bagImage.color = _bagColor;
+    }
+
+    private void InitServer()
+    {
+        //_palyerName.text = ;
+        //_teamText.text = ;
     }
 
     private void BindStatsChanged()
@@ -73,26 +82,17 @@ public class PlayerInfoUI : MonoBehaviour
     {
         _bagText.text = type.ToString();
     }
-
-    //public void HandsChange()
+     
+    //private void Update() // 테스트용
     //{
-    //    string temp = _handsText.text;
-    //    _handsText.text = _bagText.text;
-    //    _bagText.text = temp;
+    //    if(Input.GetKeyDown(KeyCode.A))
+    //    {
+    //        HandsSwap();
+    //    }
     //}
 
-    private void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.A))
-        {
-            HandsSwap();
-        }
-    }
-
     public void HandsSwap()
-    {
-        
-
+    { 
         if (_ishands)
         {
             HandsSwapDO(_ishands, _handsImage, _bagImage);            
