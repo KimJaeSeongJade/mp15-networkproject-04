@@ -6904,6 +6904,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 40554396}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &40554398 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 40554396}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &40829994
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13038,6 +13043,11 @@ PrefabInstance:
 --- !u!4 &64645727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 64645726}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &64645728 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 64645726}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &64948120
@@ -23317,6 +23327,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S13_Pantry
+  beam: {fileID: 314109679}
+  lights:
+  - {fileID: 381721460}
+  - {fileID: 1741281965}
+  lamp: {fileID: 1815663633}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &122209597
 GameObject:
   m_ObjectHideFlags: 0
@@ -25513,6 +25533,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 130450238}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &130450240 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 130450238}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &130552239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27456,6 +27481,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1128312382}
+  leafB: {fileID: 953450836}
+  openOffset: {x: 0, y: 0, z: -0.77999973}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &140773525
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -33588,6 +33631,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 170158989}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &170158991 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 170158989}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &170600665
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37028,6 +37076,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 569466144}
+  leafB: {fileID: 1169700330}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &188271908
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39518,6 +39584,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S05_Server
+  beam: {fileID: 1673730647}
+  lights:
+  - {fileID: 1419786020}
+  - {fileID: 920638877}
+  lamp: {fileID: 548492213}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &198165548
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40520,6 +40596,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1925051907}
+  leafB: {fileID: 931813268}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &205249022
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46527,6 +46621,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1916880831}
+  leafB: {fileID: 857944222}
+  openOffset: {x: 0, y: 0, z: -0.77999973}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &233936403
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57179,6 +57291,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S06_LockedStore
+  beam: {fileID: 1892217745}
+  lights:
+  - {fileID: 1804677532}
+  - {fileID: 1645787637}
+  lamp: {fileID: 817687913}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &288354982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58875,6 +58997,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S15_Samples
+  beam: {fileID: 1391887430}
+  lights:
+  - {fileID: 793327930}
+  - {fileID: 1615647387}
+  lamp: {fileID: 1100335957}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &297366763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -66183,6 +66315,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R1_Medbay
+  beam: {fileID: 1678018680}
+  lights:
+  - {fileID: 1197577079}
+  - {fileID: 1906834435}
+  lamp: {fileID: 1687960460}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &334596502
 GameObject:
   m_ObjectHideFlags: 0
@@ -72468,6 +72610,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 513502502}
+  leafB: {fileID: 384676297}
+  openOffset: {x: 0, y: 0, z: -0.77999973}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &364934588
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -87101,6 +87261,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R4_Storage
+  beam: {fileID: 805012378}
+  lights:
+  - {fileID: 540211226}
+  - {fileID: 1784584012}
+  lamp: {fileID: 1019557966}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &404952990
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92044,6 +92214,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1288428228}
+  leafB: {fileID: 696199097}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &424828101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100468,6 +100656,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1516156687}
+  leafB: {fileID: 1191652544}
+  openOffset: {x: 0.77999973, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &475064347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103175,6 +103381,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S04_Switchgear
+  beam: {fileID: 1834130415}
+  lights:
+  - {fileID: 372781784}
+  - {fileID: 1131678888}
+  lamp: {fileID: 1986681533}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &490206996
 GameObject:
   m_ObjectHideFlags: 0
@@ -103222,6 +103438,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S01_Isolation
+  beam: {fileID: 1572582230}
+  lights:
+  - {fileID: 1476090640}
+  - {fileID: 297721448}
+  lamp: {fileID: 959592900}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &490772051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110462,6 +110688,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1655096189}
+  leafB: {fileID: 617717918}
+  openOffset: {x: 0.78, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &521979269
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -115532,6 +115776,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 548492211}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &548492213 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 548492211}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &548596327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -120203,6 +120452,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1422431646}
+  leafB: {fileID: 1230534483}
+  openOffset: {x: 0.78, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &572531574
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -123628,6 +123895,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: Hall
+  beam: {fileID: 1456718672}
+  lights:
+  - {fileID: 374646469}
+  - {fileID: 1575318588}
+  lamp: {fileID: 1664787187}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &589967715
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -128231,6 +128508,11 @@ PrefabInstance:
 --- !u!4 &608951504 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 608951503}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &608951505 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 608951503}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &609176985
@@ -147468,6 +147750,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 2130470663}
+  leafB: {fileID: 88199390}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &693853683
 GameObject:
   m_ObjectHideFlags: 0
@@ -157492,6 +157792,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a728b44232db3c4ea7a8ab8eef020ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EscapeZoneController
+  requiredMainMissions:
+  - Main1_Maze
+  - Main2_Lockdown
+  - Main3_Search
+  - Main4_Carry
+  - Main5_Wire
+  - Main6_Comms
+  closeDelay: 30
+  shutterSpeed: 1.5
+  shipTravelTime: 10
+  shutterOpenHeight: 2.55
+  gateShutter: {fileID: 462797198}
+  dockShutter: {fileID: 1648134916}
+  ship: {fileID: 925578256}
+  shipStart: {fileID: 2067490220}
+  shipDock: {fileID: 986330559}
+  zone: {fileID: 2098553891}
+  alarmLights:
+  - {fileID: 1747646199}
+  - {fileID: 1218233458}
+  - {fileID: 596669051}
+  displays:
+  - {fileID: 1755721551}
+  - {fileID: 897452637}
+  - {fileID: 702987258}
+  - {fileID: 201526349}
+  onZoneOpened:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinalMissionCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  onSealed:
+    m_PersistentCalls:
+      m_Calls: []
+  onMafiaRemaining:
+    m_PersistentCalls:
+      m_Calls: []
+  onOneSideLeft:
+    m_PersistentCalls:
+      m_Calls: []
+  onShipDocked:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &747346847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -167323,6 +167667,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R2_Comms
+  beam: {fileID: 1542391099}
+  lights:
+  - {fileID: 1178474964}
+  - {fileID: 226131204}
+  lamp: {fileID: 1582141701}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &795722555
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -172474,6 +172828,11 @@ PrefabInstance:
 --- !u!4 &817687912 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 817687911}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &817687913 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 817687911}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &817962222
@@ -179051,6 +179410,11 @@ PrefabInstance:
 --- !u!4 &852881782 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 852881781}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &852881783 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 852881781}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &853374050
@@ -190898,6 +191262,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 381133699}
+  leafB: {fileID: 1023744153}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &916532307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -193194,9 +193576,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5514306706003468218, guid: ee0e3e68a3d5621428f7f93c569a080b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1183649079}
-    - targetCorrespondingSourceObject: {fileID: 5514306706003468218, guid: ee0e3e68a3d5621428f7f93c569a080b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1183649080}
   m_SourcePrefab: {fileID: 100100000, guid: ee0e3e68a3d5621428f7f93c569a080b, type: 3}
 --- !u!4 &925578256 stripped
 Transform:
@@ -199335,6 +199714,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 952396477}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &952396479 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 952396477}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &953450835
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -200900,6 +201284,11 @@ PrefabInstance:
 --- !u!4 &959592899 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 959592898}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &959592900 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 959592898}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &960020297
@@ -211784,6 +212173,11 @@ PrefabInstance:
 --- !u!4 &1019557965 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1019557964}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1019557966 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1019557964}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1019637338
@@ -223246,6 +223640,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S14_Lockers
+  beam: {fileID: 388135901}
+  lights:
+  - {fileID: 1905270026}
+  - {fileID: 402005586}
+  lamp: {fileID: 64645728}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &1082555528
 GameObject:
   m_ObjectHideFlags: 0
@@ -226480,6 +226884,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1100201865}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1100201867 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1100201865}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1100326432
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -226638,6 +227047,11 @@ PrefabInstance:
 --- !u!4 &1100335956 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1100335955}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1100335957 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1100335955}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1101261132
@@ -230045,6 +230459,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1117848600}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1117848602 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1117848600}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1117915785
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -230187,6 +230606,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S16_Filters
+  beam: {fileID: 1389748978}
+  lights:
+  - {fileID: 1549952286}
+  - {fileID: 60041540}
+  lamp: {fileID: 1666882246}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1119514053
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -234524,6 +234953,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 2054650518}
+  leafB: {fileID: 1375168667}
+  openOffset: {x: 0.78, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1140468506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -238001,6 +238448,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 629645625}
+  leafB: {fileID: 603462595}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1152699964
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -238147,6 +238612,11 @@ PrefabInstance:
 --- !u!4 &1153269296 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1153269295}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1153269297 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1153269295}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1153335835
@@ -243698,71 +244168,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!108 &1183649080
-Light:
-  m_ObjectHideFlags: 8
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1183649076}
-  m_Enabled: 1
-  serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1
-  m_Range: 10
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 0.5, y: 0.5}
-  m_Shadows:
-    m_Type: 0
-    m_Resolution: -1
-    m_CustomResolution: -1
-    m_Strength: 1
-    m_Bias: 0.05
-    m_NormalBias: 0.4
-    m_NearPlane: 0.2
-    m_CullingMatrixOverride:
-      e00: 1
-      e01: 0
-      e02: 0
-      e03: 0
-      e10: 0
-      e11: 1
-      e12: 0
-      e13: 0
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    m_UseCullingMatrixOverride: 0
-  m_Cookie: {fileID: 0}
-  m_DrawHalo: 0
-  m_Flare: {fileID: 0}
-  m_RenderMode: 0
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingLayerMask: 1
-  m_Lightmapping: 4
-  m_LightShadowCasterMode: 0
-  m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 1
-  m_ColorTemperature: 6570
-  m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
-  m_UseBoundingSphereOverride: 0
-  m_UseViewFrustumForShadowCasterCull: 1
-  m_ForceVisible: 0
-  m_ShadowRadius: 0
-  m_ShadowAngle: 0
-  m_LightUnit: 1
-  m_LuxAtDistance: 1
-  m_EnableSpotReflector: 1
 --- !u!1001 &1183878589
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -249334,6 +249739,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 966157631}
+  leafB: {fileID: 136976994}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1213607029
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265352,6 +265775,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1166007999}
+  leafB: {fileID: 903408890}
+  openOffset: {x: 0, y: 0, z: -0.78}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1293967777
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -270775,6 +271216,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 371192483}
+  leafB: {fileID: 766399368}
+  openOffset: {x: 0, y: 0, z: -0.77999973}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1319166696
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -288263,6 +288722,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R7_Quarters
+  beam: {fileID: 924461579}
+  lights:
+  - {fileID: 1276609458}
+  - {fileID: 416318790}
+  lamp: {fileID: 1100201867}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1414392388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -292842,6 +293311,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R11_Cafe
+  beam: {fileID: 1997694181}
+  lights:
+  - {fileID: 1999847503}
+  - {fileID: 2057133860}
+  lamp: {fileID: 1153269297}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1438871036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -305189,6 +305668,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S08_Armory
+  beam: {fileID: 1991531804}
+  lights:
+  - {fileID: 802902606}
+  - {fileID: 1371499229}
+  lamp: {fileID: 130450240}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &1499540879
 GameObject:
   m_ObjectHideFlags: 0
@@ -308625,6 +309114,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S11_Guide
+  beam: {fileID: 1808388805}
+  lights:
+  - {fileID: 714520088}
+  - {fileID: 1818478926}
+  lamp: {fileID: 1765970122}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1513708886
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -315341,6 +315840,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R3_Power
+  beam: {fileID: 1116465381}
+  lights:
+  - {fileID: 832524808}
+  - {fileID: 115007628}
+  lamp: {fileID: 2096563925}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1551946581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -320844,6 +321353,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1582141699}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1582141701 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1582141699}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1582229438
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -321520,6 +322034,11 @@ PrefabInstance:
 --- !u!4 &1587000822 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1587000821}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1587000823 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1587000821}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1587409105
@@ -323772,6 +324291,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S09_FuelStore
+  beam: {fileID: 1293059224}
+  lights:
+  - {fileID: 752502817}
+  - {fileID: 1036417318}
+  lamp: {fileID: 1117848602}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1597994112
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -326396,6 +326925,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 818949050}
+  leafB: {fileID: 1689893234}
+  openOffset: {x: 0, y: 0, z: -0.77999973}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1614380084
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -332674,6 +333221,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R5_Hangar
+  beam: {fileID: 1984901426}
+  lights:
+  - {fileID: 1279319236}
+  - {fileID: 1902073378}
+  lamp: {fileID: 1587000823}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1640862874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -337241,6 +337798,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1664787185}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1664787187 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1664787185}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1664838107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -337869,6 +338431,11 @@ PrefabInstance:
 --- !u!4 &1666882245 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1666882244}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1666882246 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1666882244}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1666931184
@@ -340292,6 +340859,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1608766375}
+  leafB: {fileID: 1326957477}
+  openOffset: {x: 0.77999973, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1677717590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -342203,6 +342788,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1687960458}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1687960460 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1687960458}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1688323764
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -342808,6 +343398,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R10_Oxygen
+  beam: {fileID: 1279715044}
+  lights:
+  - {fileID: 672633412}
+  - {fileID: 1162578823}
+  lamp: {fileID: 952396479}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1690693117
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -346400,6 +347000,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 415487811}
+  leafB: {fileID: 181143835}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1708391129
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -347882,6 +348500,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1226198820}
+  leafB: {fileID: 1725915698}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1718798762
 GameObject:
   m_ObjectHideFlags: 0
@@ -352981,6 +353617,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R9_Data
+  beam: {fileID: 316078680}
+  lights:
+  - {fileID: 1776052340}
+  - {fileID: 2110617622}
+  lamp: {fileID: 2049211271}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1 &1747646197
 GameObject:
   m_ObjectHideFlags: 0
@@ -353498,6 +354144,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 747346848}
+  leafB: {fileID: 1990388336}
+  openOffset: {x: 0, y: 0, z: -0.78}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1749804332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -356992,6 +357656,11 @@ PrefabInstance:
 --- !u!4 &1765970121 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1765970120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1765970122 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1765970120}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1766029023
@@ -367189,6 +367858,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R6_Escape
+  beam: {fileID: 1593608506}
+  lights:
+  - {fileID: 944811590}
+  - {fileID: 1210730005}
+  lamp: {fileID: 170158991}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1810104422
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -368889,6 +369568,11 @@ PrefabInstance:
 --- !u!4 &1815663632 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1815663631}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1815663633 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1815663631}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1815960146
@@ -372441,6 +373125,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: R8_Lab
+  beam: {fileID: 1367690850}
+  lights:
+  - {fileID: 1956910819}
+  - {fileID: 2117170874}
+  lamp: {fileID: 1950424528}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1831433455
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -386335,6 +387029,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S12_Lounge
+  beam: {fileID: 1768234877}
+  lights:
+  - {fileID: 1014974854}
+  - {fileID: 787895362}
+  lamp: {fileID: 40554398}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1882218959
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -395719,6 +396423,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S03_Ward
+  beam: {fileID: 1346932471}
+  lights:
+  - {fileID: 700251591}
+  - {fileID: 2118506054}
+  lamp: {fileID: 1940396115}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &1927875593
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -397490,7 +398204,7 @@ Transform:
   m_GameObject: {fileID: 1934543023}
   serializedVersion: 2
   m_LocalRotation: {x: 0.008485699, y: 0.24877158, z: -0.0021796096, w: 0.9685226}
-  m_LocalPosition: {x: 14.35, y: 2.81, z: -0.09}
+  m_LocalPosition: {x: -2.5, y: 1.6, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -399001,6 +399715,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1284693049}
+  leafB: {fileID: 873861556}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1939611683
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -399272,6 +400004,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1501175953}
+  leafB: {fileID: 114053279}
+  openOffset: {x: 0.7800007, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1940355825
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -399418,6 +400168,11 @@ PrefabInstance:
 --- !u!4 &1940396114 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1940396113}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1940396115 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1940396113}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1940589071
@@ -400668,6 +401423,11 @@ PrefabInstance:
 --- !u!4 &1950424527 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1950424526}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1950424528 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1950424526}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1951390562
@@ -407192,6 +407952,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 1986681531}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1986681533 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 1986681531}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1987056185
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -409321,6 +410086,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 869974398}
+  leafB: {fileID: 227232763}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &1995640391
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -415591,6 +416374,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 940798166}
+  leafB: {fileID: 545622941}
+  openOffset: {x: 0.77999973, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2031447725
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -416773,6 +417574,11 @@ PrefabInstance:
 --- !u!4 &2035194972 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 2035194971}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2035194973 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 2035194971}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2036823449
@@ -418834,6 +419640,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 2049211269}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &2049211271 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 2049211269}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2049838935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -419718,6 +420529,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S10_Supplies
+  beam: {fileID: 313422067}
+  lights:
+  - {fileID: 928308017}
+  - {fileID: 686683707}
+  lamp: {fileID: 2035194973}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &2053800686
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -428003,6 +428824,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S07_CargoStore
+  beam: {fileID: 1386818919}
+  lights:
+  - {fileID: 102888511}
+  - {fileID: 1939712273}
+  lamp: {fileID: 852881783}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &2094796001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -428351,6 +429182,11 @@ PrefabInstance:
 --- !u!4 &2096563924 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6722616276993724700, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
+  m_PrefabInstance: {fileID: 2096563923}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2096563925 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5548623025364511347, guid: 0a52fa0cd97c79843bcb48da069bcf44, type: 3}
   m_PrefabInstance: {fileID: 2096563923}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2097031549
@@ -428738,6 +429574,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 063bf2da10fc4e149a9d1c60f8eafac6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.EmergencySiren
+  roomId: S02_Surgery
+  beam: {fileID: 2018398352}
+  lights:
+  - {fileID: 1826970846}
+  - {fileID: 586799008}
+  lamp: {fileID: 608951505}
+  lampMaterialIndex: 4
+  sound: {fileID: 0}
+  secondsPerTurn: 1.2
+  lampOnColor: {r: 2.5, g: 0.02, b: 0.01, a: 1}
 --- !u!1001 &2098731177
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -429837,6 +430683,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1143175519}
+  leafB: {fileID: 1318476328}
+  openOffset: {x: 0.77999973, y: 0, z: 0}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2104542007
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -437186,6 +438050,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8870a7b9eb231e54bb399c981d130778, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SciFiMap.AutoSlidingDoor
+  leafA: {fileID: 1296379149}
+  leafB: {fileID: 1861447136}
+  openOffset: {x: 0, y: 0, z: -0.7800007}
+  width: 2
+  depth: 1.4
+  layers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  playerTag: Player
+  openTime: 0.2
+  closeTime: 0.35
+  closeDelay: 0.3
+  onOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  onClose:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &2137081148
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -439227,5 +440109,5 @@ BoxCollider:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 1934543027}
   - {fileID: 519715322}
+  - {fileID: 1934543027}

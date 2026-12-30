@@ -1,0 +1,293 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Vivox;
+
+/// <summary>
+/// 음성 채팅 전체를 담당한다. 씬이 바뀌어도 유지되며 VoiceChatManager.Instance로 접근한다.
+///
+/// 방 하나에 채널을 세 종류 사용한다.
+///  - 근처 채널 : 거리에 따라 들리는 기본 대화
+///  - 전체 채널 : 확성기. 모두 듣기만 하다가 확성기를 쓰는 사람만 말한다
+///  - 전화 채널 : 같은 번호의 전화기를 든 사람끼리만 들린다
+/// 듣기는 들어간 채널 모두에서 되고, 말하기는 한 번에 한 채널로만 나간다.
+/// </summary>
+public class VoiceChatManager : MonoBehaviour
+{
+    private const float POSITION_INTERVAL = 0.1f;
+    private const int JOIN_TIMEOUT_MS = 10000;
+
+    public static VoiceChatManager Instance { get; private set; }
+
+    [Header("거리 음성 - 모든 팀원이 같은 값을 써야 서로 들린다")]
+    [SerializeField, Min(1)] private int _audibleDistance = 12;
+    [SerializeField, Min(0)] private int _fullVolumeDistance = 2;
+
+    [Header("조작")]
+    [SerializeField] private Key _muteKey = Key.V;
+
+    // 입장/퇴장/전환이 겹치지 않도록 한 번에 하나씩 처리한다.
+    private readonly SemaphoreSlim _lock = new SemaphoreSlim(1, 1);
+
+    private Task _connectTask;
+    private IVivoxService _service;
+    private Transform _listener;
+    private float _nextPositionTime;
+    private string _roomCode;
+    private string _nearChannel;
+    private string _broadcastChannel;
+    private string _phoneChannel;
+
+    public bool IsConnected => _service != null && _service.IsLoggedIn;
+    public bool IsMuted => IsConnected && _service.IsInputDeviceMuted;
+    public bool IsInRoom => _nearChannel != null;
+    public bool IsOnPhone => _phoneChannel != null;
+    public bool IsBroadcasting { get; private set; }
+    public Transform Listener => _listener;
+
+    /// <summary>마이크 상태가 바뀔 때 호출된다. true면 꺼진 상태. (UI 연결용)</summary>
+    public event Action<bool> OnMuteChanged;
+
+    // --- 이벤트 함수 ---
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void Update()
+    {
+        if (!IsInRoom || !IsConnected) return;
+
+        if (Keyboard.current != null && Keyboard.current[_muteKey].wasPressedThisFrame) ToggleMute();
+        UpdatePosition();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+    // ---------------------
+
+    /// <summary>Unity 서비스 초기화 → 로그인 → Vivox 접속. 이미 로그인했다면 그대로 사용한다.</summary>
+    public Task ConnectAsync(string displayName)
+    {
+        if (IsConnected) return Task.CompletedTask;
+
+        if (_connectTask == null || _connectTask.IsCompleted)
+        {
+            _connectTask = ConnectInternalAsync(displayName);
+        }
+        return _connectTask;
+    }
+
+    /// <summary>같은 roomCode로 들어온 사람끼리 대화한다. 로비의 참가 코드를 넘기면 된다.</summary>
+    public Task JoinRoomAsync(string roomCode)
+    {
+        return RunLockedAsync(async () =>
+        {
+            RequireConnected();
+            await LeaveInternalAsync();
+
+            // 참가 코드를 소문자로 입력한 사람도 같은 채널에 들어가도록 맞춘다.
+            _roomCode = roomCode.Trim().ToUpperInvariant();
+            string near = $"{_roomCode}-near";
+            string broadcast = $"{_roomCode}-all";
+            try
+            {
+                var distance = new Channel3DProperties(
+                    _audibleDistance,
+                    Mathf.Min(_fullVolumeDistance, _audibleDistance),
+                    1f,
+                    AudioFadeModel.InverseByDistance);
+
+                await _service.JoinPositionalChannelAsync(near, ChatCapability.AudioOnly, distance);
+                await WaitForChannelAsync(near);
+                _nearChannel = near;
+
+                // 전체 채널에 들어가기 전에 말하기를 근처 채널로 고정해야 목소리가 새지 않는다.
+                await ApplyTransmissionAsync();
+                await _service.JoinGroupChannelAsync(broadcast, ChatCapability.AudioOnly);
+                await WaitForChannelAsync(broadcast);
+                _broadcastChannel = broadcast;
+                await ApplyTransmissionAsync();
+            }
+            catch
+            {
+                await LeaveInternalAsync();
+                throw;
+            }
+        });
+    }
+
+    /// <summary>혼자 확인할 때 쓰는 에코 채널. 내 목소리가 되돌아온다.</summary>
+    public Task JoinEchoAsync()
+    {
+        return RunLockedAsync(async () =>
+        {
+            RequireConnected();
+            await LeaveInternalAsync();
+
+            string channel = $"echo-{_service.SignedInPlayerId}";
+            await _service.JoinEchoChannelAsync(channel, ChatCapability.AudioOnly);
+            await WaitForChannelAsync(channel);
+            await _service.SetChannelTransmissionModeAsync(TransmissionMode.Single, channel);
+        });
+    }
+
+    public Task LeaveAsync() => RunLockedAsync(LeaveInternalAsync);
+
+    /// <summary>전화기를 든다. 같은 lineId의 전화기를 든 사람과 통화한다.</summary>
+    public Task StartPhoneAsync(string lineId)
+    {
+        return RunLockedAsync(async () =>
+        {
+            RequireRoom();
+            string channel = $"{_roomCode}-phone-{lineId}";
+            if (_phoneChannel == channel) return;
+            await StopPhoneInternalAsync();
+
+            await _service.JoinGroupChannelAsync(channel, ChatCapability.AudioOnly);
+            await WaitForChannelAsync(channel);
+            _phoneChannel = channel;
+            await ApplyTransmissionAsync();
+        });
+    }
+
+    public Task StopPhoneAsync() => RunLockedAsync(StopPhoneInternalAsync);
+
+    /// <summary>확성기를 켜거나 끈다. 켜져 있는 동안 방 전체에 들린다.</summary>
+    public Task SetBroadcastAsync(bool isOn)
+    {
+        return RunLockedAsync(async () =>
+        {
+            if (!IsInRoom && !isOn) return;
+            RequireRoom();
+            IsBroadcasting = isOn;
+            await ApplyTransmissionAsync();
+        });
+    }
+
+    /// <summary>내 플레이어의 머리(카메라) 위치. 거리 음성의 기준이 된다.</summary>
+    public void SetListener(Transform listener) => _listener = listener;
+
+    public void ToggleMute()
+    {
+        if (!IsConnected) return;
+
+        bool mute = !_service.IsInputDeviceMuted;
+        if (mute) _service.MuteInputDevice();
+        else _service.UnmuteInputDevice();
+        OnMuteChanged?.Invoke(mute);
+    }
+
+    private async Task ConnectInternalAsync(string displayName)
+    {
+        if (UnityServices.State != ServicesInitializationState.Initialized)
+        {
+            await UnityServices.InitializeAsync();
+        }
+
+        if (!AuthenticationService.Instance.IsSignedIn)
+        {
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+        }
+
+        _service = VivoxService.Instance;
+        await _service.InitializeAsync();
+        await _service.LoginAsync(new LoginOptions { DisplayName = displayName });
+
+        // 토큰이 없으면 Vivox는 예외 없이 끝나므로 직접 확인한다.
+        if (!IsConnected)
+        {
+            throw new InvalidOperationException("Vivox 로그인에 실패했습니다. Unity Cloud 프로젝트 연결을 확인하세요.");
+        }
+    }
+
+    // 말하기 우선순위 : 확성기 > 전화 > 근처
+    private Task ApplyTransmissionAsync()
+    {
+        string target = _nearChannel;
+        if (_phoneChannel != null) target = _phoneChannel;
+        if (IsBroadcasting && _broadcastChannel != null) target = _broadcastChannel;
+
+        return _service.SetChannelTransmissionModeAsync(TransmissionMode.Single, target);
+    }
+
+    private async Task StopPhoneInternalAsync()
+    {
+        if (_phoneChannel == null) return;
+
+        // 말하던 채널에서 먼저 나가면 말하기가 꺼지므로, 근처 채널로 돌린 뒤에 나간다.
+        string channel = _phoneChannel;
+        _phoneChannel = null;
+        await ApplyTransmissionAsync();
+        await _service.LeaveChannelAsync(channel);
+    }
+
+    private async Task LeaveInternalAsync()
+    {
+        _nearChannel = null;
+        _broadcastChannel = null;
+        _phoneChannel = null;
+        IsBroadcasting = false;
+
+        if (IsConnected && _service.ActiveChannels.Count > 0)
+        {
+            await _service.LeaveAllChannelsAsync();
+        }
+    }
+
+    private async Task WaitForChannelAsync(string channel)
+    {
+        int waited = 0;
+        while (!_service.ActiveChannels.ContainsKey(channel))
+        {
+            if (waited >= JOIN_TIMEOUT_MS) throw new TimeoutException($"채널에 들어가지 못했습니다: {channel}");
+            await Task.Delay(50);
+            waited += 50;
+        }
+    }
+
+    private void UpdatePosition()
+    {
+        if (_listener == null || Time.unscaledTime < _nextPositionTime) return;
+        _nextPositionTime = Time.unscaledTime + POSITION_INTERVAL;
+
+        if (!_service.ActiveChannels.ContainsKey(_nearChannel)) return;
+        _service.Set3DPosition(_listener.position, _listener.position, _listener.forward, _listener.up, _nearChannel);
+    }
+
+    private void RequireConnected()
+    {
+        if (!IsConnected) throw new InvalidOperationException("먼저 ConnectAsync로 Vivox에 접속하세요.");
+    }
+
+    private void RequireRoom()
+    {
+        RequireConnected();
+        if (!IsInRoom) throw new InvalidOperationException("먼저 JoinRoomAsync로 방에 들어가세요.");
+    }
+
+    private async Task RunLockedAsync(Func<Task> action)
+    {
+        await _lock.WaitAsync();
+        try
+        {
+            await action();
+        }
+        finally
+        {
+            _lock.Release();
+        }
+    }
+}
