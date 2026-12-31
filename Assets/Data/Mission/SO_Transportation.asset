@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4d76dcfae0897e4daacdd57f7d45ead, type: 3}
+  m_Name: SO_Transportation
+  m_EditorClassIdentifier: Assembly-CSharp::MissionStageData
+  _missionStage: 0
+  _stageName: "\uC218\uB9AC \uBB3C\uD488 \uC6B4\uBC18"
+  _weight: 1
+  _missionLists:
+  - {fileID: 11400000, guid: 983dd5b00480a9f41b4c9efcc52de86a, type: 2}
+  - {fileID: 11400000, guid: c140f3f3404f78644a4655b8bf563a46, type: 2}

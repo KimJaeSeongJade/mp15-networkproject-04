@@ -1,11 +1,13 @@
 using UnityEngine;
 using Unity.Netcode;
 using System.Collections.Generic;
-
+using System;
+using Unity.Services.Matchmaker.Models;
 
 public class MissionManager : NetworkBehaviour
 {
     public static MissionManager Instance { get; private set; }
+    public event Action OnMissionChanged;
 
     [SerializeField] private List<MissionStageData> _stageDataList;
     private NetworkList<int> _missionCount;
@@ -27,12 +29,19 @@ public class MissionManager : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if(!IsServer)
+        if(IsServer)
         {
-            return;
+            InitMissions();
         }
 
-        InitMissions();
+        BindEvents();
+
+        OnMissionChanged?.Invoke();
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnbindEvents();
     }
 
     public override void OnDestroy()
@@ -45,6 +54,28 @@ public class MissionManager : NetworkBehaviour
         base.OnDestroy();
     }
     
+    private void BindEvents()
+    {
+        _currenStage.OnValueChanged += HandleStageChanged;
+        _missionCount.OnListChanged += HandleMissionCountChanged;
+    }
+
+    private void UnbindEvents()
+    {
+        _currenStage.OnValueChanged -= HandleStageChanged;
+        _missionCount.OnListChanged -= HandleMissionCountChanged;
+    }
+
+    private void HandleStageChanged(MissionStage Previous, MissionStage Current)
+    {
+        OnMissionChanged?.Invoke();
+    }
+
+    private void HandleMissionCountChanged(NetworkListEvent<int> changeEvent)
+    {
+        OnMissionChanged?.Invoke();
+    }
+
     private void InitMissions() // 미션 개수 초기화
     {
         _missionCount.Clear();
@@ -66,7 +97,7 @@ public class MissionManager : NetworkBehaviour
         return _missionCount[index];
     }
 
-    private MissionStageData GetCurrentStageData() // 현재 스테이지 데이터 반환
+    public MissionStageData GetCurrentStageData() // 현재 스테이지 데이터 반환
     {
         foreach(MissionStageData stageData in _stageDataList)
         {
@@ -79,18 +110,18 @@ public class MissionManager : NetworkBehaviour
         return null;
     }
 
-    public void CompleteMission(MissionCategory category) // 미션 성공시 부를 매서드
+    public bool CompleteMission(MissionCategory category) // MissionChecker에서 미션 성공시 부를 매서드
     {
         if(!IsSpawned || !IsServer)
         {
-            return;
+            return false;
         }
 
         MissionStageData stageData = GetCurrentStageData();
 
         if(stageData == null)
         {
-            return;
+            return false;
         }
 
         foreach(MissionData missionData in stageData.MissionLists)
@@ -104,7 +135,7 @@ public class MissionManager : NetworkBehaviour
 
             if (_missionCount[index] >= missionData.DefaultRequiredCount)
             {
-                return;
+                return false;
             }
 
             _missionCount[index]++;
@@ -114,8 +145,10 @@ public class MissionManager : NetworkBehaviour
                 AdvanceStage();
             }
 
-            return;
+            return true;
         }
+
+        return false;
     }
 
     private bool CheckStageCompletion()

@@ -1,7 +1,5 @@
 public enum MissionCategory
-{
-    MemoryPuzzle,
-    FindItem,
+{    
     TransportRepairItem,
     TransportHeavyItem,
     WireConncetion,
