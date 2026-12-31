@@ -1467,10 +1467,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ServerInfoCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 812728569777478717, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 907800112261175532, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -1579,30 +1575,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6444851776909938774, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_text
-      value: "\uBBF8\uC158 \uAC00\uC774\uB4DC"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6444851776909938774, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_fontStyle
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6444851776909938774, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_VerticalAlignment
-      value: 256
-      objectReference: {fileID: 0}
-    - target: {fileID: 6444851776909938774, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_HorizontalAlignment
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6632199376930871903, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_Type
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6632199376930871903, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: e2d1811d1caaa0840ab1bccf77ac6500, type: 3}
     - target: {fileID: 7569848050032765235, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1622,10 +1594,6 @@ PrefabInstance:
     - target: {fileID: 7569848050032765235, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8942856311918259753, guid: 92e1dad48bbdb4d4dbd6fca582608243, type: 3}
-      propertyPath: m_IgnoreReversedGraphics
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
