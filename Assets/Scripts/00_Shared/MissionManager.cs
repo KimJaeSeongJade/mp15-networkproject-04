@@ -223,6 +223,33 @@ public class MissionManager : NetworkBehaviour
         return Mathf.Clamp01(completedWeight / totalWeight);
     }
 
+    public bool IsMissionAvailable(MissionCategory category)
+    {
+        if(!IsSpawned)
+        {
+            return false;
+        }
+
+        MissionStageData stageData = GetCurrentStageData();
+
+        if(stageData == null)
+        {
+            return false;
+        }
+
+        foreach(MissionData missionData in stageData.MissionLists)
+        {
+            if(missionData.MCategory != category)
+            {
+                continue;
+            }
+
+            return GetCurrentCount(category) < missionData.DefaultRequiredCount;
+        }
+
+        return false;
+    }
+
     private void SetSingleton()
     {
         if (Instance != null && Instance != this)
