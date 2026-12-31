@@ -10,10 +10,11 @@ using Unity.Services.Vivox;
 /// <summary>
 /// 음성 채팅 전체를 담당한다. 씬이 바뀌어도 유지되며 VoiceChatManager.Instance로 접근한다.
 ///
-/// 방 하나에 채널을 세 종류 사용한다.
+/// 방 하나에 채널을 네 종류 사용한다.
 ///  - 근처 채널 : 거리에 따라 들리는 기본 대화
 ///  - 전체 채널 : 확성기. 모두 듣기만 하다가 확성기를 쓰는 사람만 말한다
 ///  - 전화 채널 : 같은 번호의 전화기를 든 사람끼리만 들린다
+///  - 유령 채널 : 죽은 사람끼리만 들린다. 유령은 산 사람의 말도 듣지만, 산 사람은 유령의 말을 듣지 못한다
 /// 듣기는 들어간 채널 모두에서 되고, 말하기는 한 번에 한 채널로만 나간다.
 /// </summary>
 public class VoiceChatManager : MonoBehaviour
@@ -41,12 +42,14 @@ public class VoiceChatManager : MonoBehaviour
     private string _nearChannel;
     private string _broadcastChannel;
     private string _phoneChannel;
+    private string _ghostChannel;
 
     public bool IsConnected => _service != null && _service.IsLoggedIn;
     public bool IsMuted => IsConnected && _service.IsInputDeviceMuted;
     public bool IsInRoom => _nearChannel != null;
     public bool IsOnPhone => _phoneChannel != null;
     public bool IsBroadcasting { get; private set; }
+    public bool IsGhost { get; private set; }
     public Transform Listener => _listener;
 
     /// <summary>마이크 상태가 바뀔 때 호출된다. true면 꺼진 상태. (UI 연결용)</summary>
@@ -62,6 +65,9 @@ public class VoiceChatManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+
+        // 게임 창이 뒤로 가도 음성이 끊기지 않게 한다.
+        Application.runInBackground = true;
     }
 
     private void Update()
@@ -152,6 +158,7 @@ public class VoiceChatManager : MonoBehaviour
         return RunLockedAsync(async () =>
         {
             RequireRoom();
+            RequireAlive();
             string channel = $"{_roomCode}-phone-{lineId}";
             if (_phoneChannel == channel) return;
             await StopPhoneInternalAsync();
@@ -172,8 +179,21 @@ public class VoiceChatManager : MonoBehaviour
         {
             if (!IsInRoom && !isOn) return;
             RequireRoom();
+            if (isOn) RequireAlive();
             IsBroadcasting = isOn;
             await ApplyTransmissionAsync();
+        });
+    }
+
+    /// <summary>죽으면 true, 되살아나면 false. 유령은 유령끼리만 말하고 산 사람의 말은 듣기만 한다.</summary>
+    public Task SetGhostAsync(bool isGhost)
+    {
+        return RunLockedAsync(async () =>
+        {
+            if (!IsInRoom && !isGhost) return;
+            RequireRoom();
+            if (isGhost) await BecomeGhostInternalAsync();
+            else await ReviveInternalAsync();
         });
     }
 
@@ -192,33 +212,82 @@ public class VoiceChatManager : MonoBehaviour
 
     private async Task ConnectInternalAsync(string displayName)
     {
-        if (UnityServices.State != ServicesInitializationState.Initialized)
+        if (UnityServices.State != ServicesInitializationState.Initialized) //UnityServices의 상태가 준비 상태가 아니면 싱행 된다
         {
-            await UnityServices.InitializeAsync();
+            await UnityServices.InitializeAsync(); // UnityServices를 준비를 시작한다 await는 준비가 끝날때까지 기다린다
         }
 
-        if (!AuthenticationService.Instance.IsSignedIn)
+        if (!AuthenticationService.Instance.IsSignedIn) // 로그인기능 에서 로그인이 안돼있으면
         {
-            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+            SeparateVirtualPlayerAccount();
+            await AuthenticationService.Instance.SignInAnonymouslyAsync(); // 익명으로 로그인
         }
 
         _service = VivoxService.Instance;
-        await _service.InitializeAsync();
+        await _service.InitializeAsync(); // 음성채팅 기능 준비
         await _service.LoginAsync(new LoginOptions { DisplayName = displayName });
+        // 로그인 해라 괄호안에 로그인에 필요한 정보 
 
         // 토큰이 없으면 Vivox는 예외 없이 끝나므로 직접 확인한다.
-        if (!IsConnected)
+        if (!IsConnected) // _service가 비어있지 않고 음성채팅에 로그인이 되어 있지 않으면 실행ㄷ
         {
             throw new InvalidOperationException("Vivox 로그인에 실패했습니다. Unity Cloud 프로젝트 연결을 확인하세요.");
         }
     }
 
-    // 말하기 우선순위 : 확성기 > 전화 > 근처
+    // Multiplayer Play Mode의 가상 플레이어는 Library/VP/<이름> 폴더에서 실행된다.
+    // 같은 PC라도 서로 다른 계정으로 로그인하도록 폴더 이름을 프로필로 쓴다. 빌드에서는 아무 일도 하지 않는다.
+    private static void SeparateVirtualPlayerAccount()
+    {
+#if UNITY_EDITOR
+        const string marker = "/Library/VP/";
+        int start = Application.dataPath.IndexOf(marker, StringComparison.Ordinal);
+        if (start < 0) return;
+
+        string profile = Application.dataPath.Substring(start + marker.Length).Split('/')[0];
+        if (profile.Length > 30) profile = profile.Substring(0, 30);
+        AuthenticationService.Instance.SwitchProfile(profile);
+#endif
+    }
+
+    private async Task BecomeGhostInternalAsync()
+    {
+        if (_ghostChannel != null) return;
+
+        // 채널에 들어가는 동안에도 산 사람에게 목소리가 새지 않도록 말하기부터 끈다.
+        IsGhost = true;
+        IsBroadcasting = false;
+        await ApplyTransmissionAsync();
+        await StopPhoneInternalAsync();
+
+        string channel = $"{_roomCode}-ghost";
+        await _service.JoinGroupChannelAsync(channel, ChatCapability.AudioOnly);
+        await WaitForChannelAsync(channel);
+        _ghostChannel = channel;
+        await ApplyTransmissionAsync();
+    }
+
+    private async Task ReviveInternalAsync()
+    {
+        if (!IsGhost) return;
+
+        string channel = _ghostChannel;
+        IsGhost = false;
+        _ghostChannel = null;
+        await ApplyTransmissionAsync();
+        if (channel != null) await _service.LeaveChannelAsync(channel);
+    }
+
+    // 말하기 우선순위 : 유령 > 확성기 > 전화 > 근처
     private Task ApplyTransmissionAsync()
     {
+        // 유령 채널에 아직 못 들어갔다면 아무 데도 말하지 않는다.
+        if (IsGhost && _ghostChannel == null) return _service.SetChannelTransmissionModeAsync(TransmissionMode.None);
+
         string target = _nearChannel;
         if (_phoneChannel != null) target = _phoneChannel;
         if (IsBroadcasting && _broadcastChannel != null) target = _broadcastChannel;
+        if (IsGhost) target = _ghostChannel;
 
         return _service.SetChannelTransmissionModeAsync(TransmissionMode.Single, target);
     }
@@ -239,7 +308,9 @@ public class VoiceChatManager : MonoBehaviour
         _nearChannel = null;
         _broadcastChannel = null;
         _phoneChannel = null;
+        _ghostChannel = null;
         IsBroadcasting = false;
+        IsGhost = false;
 
         if (IsConnected && _service.ActiveChannels.Count > 0)
         {
@@ -276,6 +347,11 @@ public class VoiceChatManager : MonoBehaviour
     {
         RequireConnected();
         if (!IsInRoom) throw new InvalidOperationException("먼저 JoinRoomAsync로 방에 들어가세요.");
+    }
+
+    private void RequireAlive()
+    {
+        if (IsGhost) throw new InvalidOperationException("유령은 전화기와 확성기를 쓸 수 없습니다.");
     }
 
     private async Task RunLockedAsync(Func<Task> action)

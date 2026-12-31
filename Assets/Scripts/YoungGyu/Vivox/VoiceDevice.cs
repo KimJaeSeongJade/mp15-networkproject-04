@@ -30,7 +30,7 @@ public class VoiceDevice : MonoBehaviour
     public void Use()
     {
         VoiceChatManager voice = VoiceChatManager.Instance;
-        if (IsUsing || voice == null || !voice.IsInRoom) return;
+        if (IsUsing || voice == null || !voice.IsInRoom || voice.IsGhost) return;
 
         IsUsing = true;
         Run(_type == DeviceType.Phone ? voice.StartPhoneAsync(_lineId) : voice.SetBroadcastAsync(true));

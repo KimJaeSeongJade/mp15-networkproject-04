@@ -10,6 +10,9 @@ using Unity.Services.Vivox;
 [RequireComponent(typeof(VoiceChatManager))]
 public class VoiceChatTest : MonoBehaviour
 {
+    // 거리 음성이 닿지 않을 만큼 먼 거리
+    private const float FAR_DISTANCE = 100f;
+
     [SerializeField] private string _displayName = "YoungGyu";
     [SerializeField] private string _roomCode = "TEST";
     [SerializeField] private string _phoneLine = "1";
@@ -18,6 +21,7 @@ public class VoiceChatTest : MonoBehaviour
     private string _status = "대기 중";
     private string _channelInfo = "";
     private bool _isBusy;
+    private bool _isFar;
 
     private void Awake()
     {
@@ -45,7 +49,7 @@ public class VoiceChatTest : MonoBehaviour
         if (GUILayout.Button("2. 내 목소리 테스트 (에코)")) Run("에코 입장", _voice.JoinEchoAsync);
         if (GUILayout.Button($"3. 방 입장 ({_roomCode})")) Run("방 입장", () => _voice.JoinRoomAsync(_roomCode));
 
-        GUI.enabled = !_isBusy && _voice.IsInRoom;
+        GUI.enabled = !_isBusy && _voice.IsInRoom && !_voice.IsGhost;
         if (GUILayout.Button(_voice.IsOnPhone ? "전화 끊기" : $"전화 들기 ({_phoneLine}번)"))
         {
             if (_voice.IsOnPhone) Run("전화 끊기", _voice.StopPhoneAsync);
@@ -57,6 +61,16 @@ public class VoiceChatTest : MonoBehaviour
             Run(isOn ? "확성기 켜기" : "확성기 끄기", () => _voice.SetBroadcastAsync(isOn));
         }
 
+        GUI.enabled = !_isBusy && _voice.IsInRoom;
+        if (GUILayout.Button(_voice.IsGhost ? "되살아나기" : "유령 되기"))
+        {
+            bool isGhost = !_voice.IsGhost;
+            Run(isGhost ? "유령 되기" : "되살아나기", () => _voice.SetGhostAsync(isGhost));
+        }
+
+        GUI.enabled = _voice.IsInRoom && _voice.Listener != null;
+        if (GUILayout.Button(_isFar ? "가까이 오기" : "멀리 가기 (" + FAR_DISTANCE + "m)")) ToggleFar();
+
         GUI.enabled = !_isBusy && _voice.IsConnected;
         if (GUILayout.Button(_voice.IsMuted ? "마이크 켜기" : "마이크 끄기")) _voice.ToggleMute();
         if (GUILayout.Button("나가기")) Run("나가기", _voice.LeaveAsync);
@@ -64,6 +78,12 @@ public class VoiceChatTest : MonoBehaviour
         GUI.enabled = true;
         GUILayout.Label(_channelInfo);
         GUILayout.EndArea();
+    }
+
+    private void ToggleFar()
+    {
+        _isFar = !_isFar;
+        _voice.Listener.position += Vector3.right * (_isFar ? FAR_DISTANCE : -FAR_DISTANCE);
     }
 
     private string BuildChannelInfo()
@@ -78,7 +98,7 @@ public class VoiceChatTest : MonoBehaviour
             info += $"[{channel.Key}]{speaking}\n";
             foreach (VivoxParticipant participant in channel.Value)
             {
-                info += $"   {participant.DisplayName}{(participant.SpeechDetected ? " (말하는 중)" : "")}\n";
+                info += $"   {participant.DisplayName}{(participant.IsSelf ? " (나)" : "")}{(participant.SpeechDetected ? " (말하는 중)" : "")}\n";
             }
         }
         return info;
