@@ -9,10 +9,11 @@ public class PlayerController : NetworkBehaviour
     [SerializeField] private float _moveSpeed;
     
     [SerializeField] private InputActionReference _lookActionRef;
-    [SerializeField] private GameObject _mainCam;
-    [SerializeField] private Transform _camTransform;
-    [SerializeField] private float _minPitch = 70f;
-    [SerializeField] private float _maxPitch = 80f;
+    [SerializeField] private Camera _playerCamera;
+    [SerializeField] private AudioListener _audioListener;
+    [SerializeField] private Transform _cameraTransform;
+    [SerializeField] private float _maxLookUpAngle = 70f;
+    [SerializeField] private float _maxLookDownAngle = 80f;
     [SerializeField] private float _lookSensitivity = 0.1f; 
 
     private Vector3 _moveInput;
@@ -26,6 +27,9 @@ public class PlayerController : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         if(!IsOwner) return;
+        // 카메라/AudioListener가 플레이어 수만큼 켜지지 않도록 Owner만 활성화
+        _playerCamera.enabled = true;
+        _audioListener.enabled = true;
         _angle = transform.eulerAngles.y;
         ActivateInputActions();
         BindInputEvents();
@@ -34,14 +38,18 @@ public class PlayerController : NetworkBehaviour
 
     private void Update()
     {
-        // 회전된 방향으로 이동하도록 Move보다 먼저 호출
         Look();
+    }
+
+    // 벽 충돌 떨림 현상으로 FixedUpdate로 처리
+    private void FixedUpdate()
+    {
         Move();
     }
 
     private void LateUpdate()
     {
-        SetCameraPosition();
+        SetCameraRotation();
     }
 
     public override void OnNetworkDespawn()
@@ -93,7 +101,7 @@ public class PlayerController : NetworkBehaviour
         Vector2 lookDelta = _lookActionRef.action.ReadValue<Vector2>() * _lookSensitivity;
         _angle += lookDelta.x;
         // 각도 제한
-        _pitch = Mathf.Clamp(_pitch - lookDelta.y, -_minPitch, _maxPitch);
+        _pitch = Mathf.Clamp(_pitch - lookDelta.y, -_maxLookUpAngle, _maxLookDownAngle);
     }
 
     private void Move()
@@ -109,11 +117,10 @@ public class PlayerController : NetworkBehaviour
         _rb.MoveRotation(bodyRotation);
     }
 
-    private void SetCameraPosition()
+    private void SetCameraRotation()
     {
         if (!IsOwner) return;
-        _camTransform.rotation = Quaternion.Euler(_pitch, _angle, 0f);
-        _mainCam.transform.SetPositionAndRotation(_camTransform.position, _camTransform.rotation);
+        _cameraTransform.rotation = Quaternion.Euler(_pitch, _angle, 0f);
     }
 
     private void LockCursor()
