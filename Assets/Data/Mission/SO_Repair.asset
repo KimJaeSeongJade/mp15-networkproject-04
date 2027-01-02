@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4d76dcfae0897e4daacdd57f7d45ead, type: 3}
+  m_Name: SO_Repair
+  m_EditorClassIdentifier: Assembly-CSharp::MissionStageData
+  _missionStage: 1
+  _stageName: "\uD1B5\uC2E0 \uC7A5\uBE44 \uC218\uB9AC"
+  _weight: 1
+  _missionLists:
+  - {fileID: 11400000, guid: 8b580c6ddb74bf64e8e2362464a15ea1, type: 2}
+  - {fileID: 11400000, guid: 51b65047b220a2744823c0cb5e34cc09, type: 2}
