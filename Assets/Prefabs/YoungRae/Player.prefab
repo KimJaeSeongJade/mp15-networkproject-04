@@ -152,6 +152,7 @@ GameObject:
   - component: {fileID: 2788997938712122468}
   - component: {fileID: 7049110478936696847}
   - component: {fileID: 9016663215603297304}
+  - component: {fileID: 2699525646138856015}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -338,6 +339,20 @@ MonoBehaviour:
   UseRigidBodyForMotion: 0
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!114 &2699525646138856015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5617295675538120234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e4fba634e71a5a4ea428974d733c728, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCostumeColor
+  ShowTopMostFoldoutHeaderGroup: 1
+  _palette: {fileID: 11400000, guid: 3ba562e1bafc5024188a29dcded81660, type: 2}
 --- !u!1001 &6811956785411050029
 PrefabInstance:
   m_ObjectHideFlags: 0
